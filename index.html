@@ -1,0 +1,2388 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sandika Jayasri — Creative Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=DM+Serif+Display:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --white:      #ffffff;
+    --off-white:  #faf8f3;
+    --cream:      #fdf6ec;
+    --ink:        #0a0a0a;
+    --dark:       #111111;
+    --pink:       #ff4d8d;
+    --pink-soft:  #ffd6e5;
+    --purple:     #a855f7;
+    --purple-soft:#e9d5ff;
+    --lime:       #a3e635;
+    --lime-dark:  #65a30d;
+    --lime-soft:  #ecfccb;
+    --blue:       #3b82f6;
+    --blue-soft:  #dbeafe;
+    --teal:       #14b8a6;
+    --orange:     #fb923c;
+    --yellow:     #fbbf24;
+    --slate-400:  #94a3b8;
+    --slate-600:  #475569;
+    --radius-sm:  10px;
+    --radius-md:  18px;
+    --radius-lg:  28px;
+    --font-body:  'DM Sans', sans-serif;
+    --font-display:'Space Grotesk', sans-serif;
+    --font-serif: 'DM Serif Display', serif;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ── CUSTOM CURSOR ── */
+  .cursor-dot, .cursor-ring {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    border-radius: 50%;
+    transition: transform .15s ease, opacity .3s ease;
+  }
+  .cursor-dot {
+    width: 8px; height: 8px;
+    background: var(--pink);
+    transform: translate(-50%, -50%);
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 2px solid var(--ink);
+    transform: translate(-50%, -50%);
+    transition: width .25s, height .25s, border-color .25s, transform .15s;
+  }
+  .cursor-ring.hover { width: 56px; height: 56px; border-color: var(--pink); background: rgba(255,77,141,.1); }
+  @media (max-width: 768px) {
+    body { cursor: auto; }
+    .cursor-dot, .cursor-ring { display: none; }
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: var(--cream); }
+  ::-webkit-scrollbar-thumb { background: var(--pink); border-radius: 50px; }
+
+  /* ── DECORATIONS ── */
+  .deco {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+    font-size: 1.8rem;
+    animation: float 4s ease-in-out infinite;
+  }
+  .deco.spin { animation: spin 8s linear infinite; }
+  .deco.pulse { animation: pulse 2s ease-in-out infinite; }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-12px) rotate(5deg); }
+  }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.15); opacity: .8; }
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(253,246,236,.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 2px solid var(--ink);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 70px;
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    display: flex; align-items: center; gap: .5rem;
+  }
+  .nav-logo .dot {
+    width: 10px; height: 10px;
+    background: var(--pink);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--ink);
+    transition: color .2s;
+    position: relative;
+    padding: 4px 0;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 3px; background: var(--pink);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .25s;
+    border-radius: 3px;
+  }
+  .nav-links a:hover { color: var(--pink); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+  .nav-hamburger span { display: block; width: 26px; height: 3px; background: var(--ink); border-radius: 2px; }
+
+  /* ── CONTAINER ── */
+  section { padding: 100px 5vw; max-width: 1200px; margin: 0 auto; position: relative; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 3rem;
+    padding-top: 120px;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .hero-text { position: relative; z-index: 2; }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: var(--lime);
+    padding: 6px 16px;
+    border-radius: 50px;
+    border: 2px solid var(--ink);
+    margin-bottom: 1.5rem;
+    transform: rotate(-2deg);
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .hero-text h1 {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    line-height: .95;
+    color: var(--ink);
+    margin-bottom: 1rem;
+    font-weight: 700;
+    letter-spacing: -.03em;
+  }
+  .hero-text h1 .pink { color: var(--pink); }
+  .hero-role {
+    font-size: 1.1rem;
+    color: var(--slate-600);
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+  .hero-role .hl {
+    background: var(--pink-soft);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--slate-600);
+    max-width: 480px;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--ink);
+    color: #fff;
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: .9rem;
+    text-decoration: none;
+    transition: transform .2s, box-shadow .2s, background .2s;
+    border: 2px solid var(--ink);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    box-shadow: 4px 4px 0 var(--pink);
+  }
+  .btn-primary:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--pink); background: var(--pink); border-color: var(--pink); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: .9rem;
+    text-decoration: none;
+    border: 2px solid var(--ink);
+    transition: transform .2s, box-shadow .2s, background .2s;
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    box-shadow: 4px 4px 0 var(--lime);
+  }
+  .btn-ghost:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--lime); background: var(--lime); }
+
+  .hero-photo {
+    display: flex; justify-content: center; align-items: center;
+    position: relative;
+  }
+  .photo-wrap {
+    position: relative;
+    width: clamp(260px, 34vw, 400px);
+    aspect-ratio: 3/4;
+  }
+  .photo-frame {
+    position: relative;
+    width: 100%; height: 100%;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--pink-soft), var(--purple-soft));
+    box-shadow: 12px 12px 0 var(--ink);
+    border: 3px solid var(--ink);
+    transform: rotate(3deg);
+    transition: transform .4s;
+  }
+  .photo-wrap:hover .photo-frame { transform: rotate(0deg) scale(1.02); }
+  .photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .photo-badge {
+    position: absolute; bottom: -16px; left: 50%; transform: translateX(-50%) rotate(-3deg);
+    background: var(--lime);
+    padding: 10px 24px;
+    border-radius: 50px;
+    font-size: .8rem;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    box-shadow: 4px 4px 0 var(--ink);
+    border: 2px solid var(--ink);
+    z-index: 3;
+  }
+  .photo-sticker {
+    position: absolute;
+    background: var(--white);
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-size: .75rem;
+    font-weight: 700;
+    border: 2px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+    z-index: 4;
+    white-space: nowrap;
+  }
+  .sticker-1 { top: 5%; left: -10%; transform: rotate(-8deg); background: var(--yellow); }
+  .sticker-2 { top: 20%; right: -8%; transform: rotate(6deg); background: var(--purple-soft); }
+  .sticker-3 { bottom: 15%; left: -12%; transform: rotate(-5deg); background: var(--pink-soft); }
+
+  .hero-stats {
+    display: flex; gap: 2rem; margin-top: 2.5rem; flex-wrap: wrap;
+  }
+  .stat {
+    display: flex; flex-direction: column; gap: 2px;
+    padding-right: 2rem;
+    border-right: 2px solid var(--ink);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    color: var(--ink);
+    line-height: 1;
+    font-weight: 700;
+  }
+  .stat-label { font-size: .75rem; color: var(--slate-600); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+
+  /* ── SECTION HEADER ── */
+  .sec-head {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 2.5rem;
+    position: relative;
+  }
+  .sec-num {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    background: var(--ink);
+    color: var(--white);
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .sec-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -.02em;
+    line-height: 1;
+  }
+  .sec-title .hl { color: var(--pink); }
+  .sec-line {
+    flex: 1; height: 3px;
+    background: repeating-linear-gradient(90deg, var(--ink) 0 10px, transparent 10px 20px);
+    margin-left: 1rem;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--white); max-width: 100%; padding: 100px 5vw; }
+  #about > .inner { max-width: 1200px; margin: 0 auto; }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  .about-text {
+    font-size: 1.05rem;
+    color: var(--slate-600);
+    line-height: 1.9;
+  }
+  .about-text p { margin-bottom: 1rem; }
+  .about-text .highlight {
+    background: linear-gradient(180deg, transparent 60%, var(--lime) 60%);
+    padding: 0 4px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .about-text .pink-hl {
+    background: linear-gradient(180deg, transparent 60%, var(--pink-soft) 60%);
+    padding: 0 4px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .about-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
+  .tag {
+    display: inline-block;
+    padding: 6px 16px;
+    background: var(--cream);
+    border: 2px solid var(--ink);
+    border-radius: 50px;
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--ink);
+    transition: all .2s;
+    cursor: default;
+  }
+  .tag:hover { background: var(--pink); color: #fff; transform: translateY(-2px) rotate(-2deg); }
+  .tag.lime:hover { background: var(--lime); color: var(--ink); }
+  .tag.purple:hover { background: var(--purple); color: #fff; }
+
+  .about-quote {
+    background: var(--ink);
+    color: #fff;
+    padding: 2rem;
+    border-radius: var(--radius-lg);
+    position: relative;
+    transform: rotate(2deg);
+    box-shadow: 8px 8px 0 var(--pink);
+  }
+  .about-quote::before {
+    content: '"';
+    font-family: var(--font-serif);
+    font-size: 5rem;
+    color: var(--pink);
+    position: absolute;
+    top: -10px; left: 20px;
+    line-height: 1;
+  }
+  .about-quote p {
+    font-size: .95rem;
+    font-style: italic;
+    line-height: 1.7;
+    padding-top: 1.5rem;
+  }
+  .about-quote .sign {
+    margin-top: 1rem;
+    font-weight: 700;
+    font-size: .85rem;
+    color: var(--lime);
+  }
+
+  /* ── SKILLS / HELP ── */
+  #skills { background: var(--cream); }
+  .help-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+  .help-card {
+    background: var(--white);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-md);
+    padding: 1.8rem 1.5rem;
+    box-shadow: 5px 5px 0 var(--ink);
+    transition: transform .25s, box-shadow .25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .help-card:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 9px 9px 0 var(--ink);
+  }
+  .help-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+  }
+  .help-card.c1::before { background: var(--pink); }
+  .help-card.c2::before { background: var(--lime); }
+  .help-card.c3::before { background: var(--purple); }
+  .help-card.c4::before { background: var(--blue); }
+  .help-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+    border: 2px solid var(--ink);
+  }
+  .help-card.c1 .help-icon { background: var(--pink-soft); }
+  .help-card.c2 .help-icon { background: var(--lime-soft); }
+  .help-card.c3 .help-icon { background: var(--purple-soft); }
+  .help-card.c4 .help-icon { background: var(--blue-soft); }
+  .help-title { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--ink); margin-bottom: .4rem; }
+  .help-desc { font-size: .85rem; color: var(--slate-600); line-height: 1.6; }
+
+  /* ── TOOLS ── */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .tool-box {
+    background: var(--white);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    box-shadow: 4px 4px 0 var(--lime);
+  }
+  .tool-box h4 {
+    font-family: var(--font-display);
+    font-size: .95rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: .5rem;
+  }
+  .tool-box h4 .bar {
+    width: 4px; height: 18px;
+    background: var(--pink);
+    border-radius: 4px;
+  }
+  .tool-icons { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .tool-chip {
+    display: inline-flex; align-items: center; gap: .4rem;
+    padding: 6px 14px;
+    background: var(--cream);
+    border: 1.5px solid var(--ink);
+    border-radius: 50px;
+    font-size: .78rem;
+    font-weight: 600;
+    color: var(--ink);
+    transition: all .2s;
+  }
+  .tool-chip:hover { background: var(--ink); color: #fff; transform: translateY(-2px); }
+
+  /* ── VISUAL JOURNEY (TIMELINE FOTO) ── */
+  #journey {
+    background: var(--white);
+    max-width: 100%;
+    padding: 100px 5vw;
+    position: relative;
+    overflow: hidden;
+  }
+  #journey > .inner { max-width: 1200px; margin: 0 auto; }
+  .journey-track {
+    display: flex;
+    gap: 2rem;
+    overflow-x: auto;
+    padding: 2rem 0 3rem;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--pink) var(--cream);
+  }
+  .journey-track::-webkit-scrollbar { height: 8px; }
+  .journey-track::-webkit-scrollbar-track { background: var(--cream); border-radius: 50px; }
+  .journey-track::-webkit-scrollbar-thumb { background: var(--pink); border-radius: 50px; }
+  .journey-item {
+    flex: 0 0 320px;
+    scroll-snap-align: start;
+    position: relative;
+  }
+  .journey-photo {
+    width: 100%;
+    aspect-ratio: 4/3;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 3px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--ink);
+    background: linear-gradient(135deg, var(--pink-soft), var(--purple-soft));
+    position: relative;
+    transition: transform .3s;
+  }
+  .journey-item:hover .journey-photo { transform: translate(-4px, -4px); box-shadow: 10px 10px 0 var(--pink); }
+  .journey-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .journey-photo .photo-placeholder {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    color: var(--slate-600);
+    font-size: .8rem;
+    text-align: center;
+    padding: 1.5rem;
+    gap: .5rem;
+    background: repeating-linear-gradient(45deg, var(--pink-soft), var(--pink-soft) 10px, var(--purple-soft) 10px, var(--purple-soft) 20px);
+  }
+  .journey-photo .photo-placeholder .big { font-size: 2rem; }
+  .journey-caption {
+    margin-top: 1rem;
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--ink);
+    text-align: center;
+  }
+  .journey-date {
+    font-size: .72rem;
+    color: var(--slate-400);
+    text-align: center;
+    font-weight: 500;
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--white); max-width: 100%; padding: 100px 5vw; }
+  #experience > .inner { max-width: 1200px; margin: 0 auto; }
+  .exp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.8rem;
+  }
+  .exp-card {
+    background: var(--cream);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    position: relative;
+    transition: transform .3s, box-shadow .3s;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  .exp-card:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 8px 8px 0 var(--pink);
+  }
+  .exp-card:nth-child(even):hover {
+    box-shadow: 8px 8px 0 var(--lime);
+  }
+  /* Foto di setiap experience */
+  .exp-photo {
+    width: 100%;
+    aspect-ratio: 16/9;
+    overflow: hidden;
+    border-bottom: 2px solid var(--ink);
+    background: linear-gradient(135deg, var(--pink-soft), var(--purple-soft));
+    position: relative;
+  }
+  .exp-photo img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .6s ease;
+  }
+  .exp-card:hover .exp-photo img { transform: scale(1.08); }
+  .exp-photo .photo-placeholder {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    color: var(--slate-600);
+    font-size: .75rem;
+    text-align: center;
+    padding: 1rem;
+    gap: .3rem;
+    background: repeating-linear-gradient(45deg, var(--pink-soft), var(--pink-soft) 12px, var(--purple-soft) 12px, var(--purple-soft) 24px);
+  }
+  .exp-photo .photo-placeholder .big { font-size: 1.8rem; }
+  .exp-photo .photo-placeholder small { font-size: .65rem; color: var(--slate-600); }
+  .exp-badge {
+    position: absolute; top: 12px; left: 12px;
+    background: var(--ink);
+    color: #fff;
+    font-size: .65rem;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 50px;
+    letter-spacing: .05em;
+    z-index: 2;
+  }
+  .exp-body { padding: 1.5rem 1.6rem; }
+  .exp-date {
+    display: inline-block;
+    font-size: .68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    background: var(--pink);
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 50px;
+    margin-bottom: .8rem;
+  }
+  .exp-role { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--ink); margin-bottom: .2rem; }
+  .exp-company { font-size: .85rem; color: var(--pink); font-weight: 600; margin-bottom: .8rem; }
+  .exp-list { list-style: none; display: flex; flex-direction: column; gap: .35rem; }
+  .exp-list li {
+    font-size: .85rem;
+    color: var(--slate-600);
+    padding-left: 1.4rem;
+    position: relative;
+    line-height: 1.6;
+  }
+  .exp-list li::before {
+    content: '→';
+    position: absolute; left: 0;
+    color: var(--pink);
+    font-weight: 700;
+  }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--ink); color: #fff; max-width: 100%; padding: 100px 5vw; }
+  #projects > .inner { max-width: 1200px; margin: 0 auto; }
+  #projects .sec-num { background: var(--pink); color: #fff; }
+  #projects .sec-title { color: #fff; }
+  #projects .sec-title .hl { color: var(--pink); }
+  #projects .sec-line { background: repeating-linear-gradient(90deg, var(--pink) 0 10px, transparent 10px 20px); }
+  .works-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.8rem;
+  }
+  .work-card {
+    background: rgba(255,255,255,.04);
+    border: 2px solid rgba(255,255,255,.15);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    transition: all .3s;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .work-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--pink);
+    box-shadow: 10px 10px 0 var(--pink);
+  }
+  .work-photo {
+    width: 100%;
+    aspect-ratio: 16/10;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(255,77,141,.3), rgba(168,85,247,.3));
+    position: relative;
+    border-bottom: 2px solid rgba(255,255,255,.15);
+  }
+  .work-photo img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .6s ease;
+  }
+  .work-card:hover .work-photo img { transform: scale(1.08); }
+  .work-photo .photo-placeholder {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    color: rgba(255,255,255,.6);
+    font-size: .75rem;
+    text-align: center;
+    padding: 1.5rem;
+    gap: .3rem;
+    background: repeating-linear-gradient(45deg, rgba(255,77,141,.15), rgba(255,77,141,.15) 15px, rgba(168,85,247,.15) 15px, rgba(168,85,247,.15) 30px);
+  }
+  .work-photo .photo-placeholder .big { font-size: 2rem; }
+  .work-photo .photo-placeholder small { color: rgba(255,255,255,.5); font-size: .65rem; }
+  .work-overlay {
+    position: absolute;
+    top: 12px; right: 12px;
+    background: var(--pink);
+    color: #fff;
+    font-size: .65rem;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 50px;
+    letter-spacing: .05em;
+    z-index: 2;
+  }
+  .work-body { padding: 1.5rem 1.6rem; flex: 1; display: flex; flex-direction: column; }
+  .work-num {
+    font-family: var(--font-display);
+    font-size: .85rem;
+    font-weight: 700;
+    color: var(--pink);
+    margin-bottom: .4rem;
+  }
+  .work-emoji { font-size: 1.8rem; margin-bottom: .6rem; }
+  .work-title { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: #fff; margin-bottom: .5rem; }
+  .work-desc { font-size: .85rem; color: #cbd5e1; line-height: 1.7; margin-bottom: 1rem; flex: 1; }
+  .work-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .work-tag {
+    display: inline-block;
+    font-size: .68rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 50px;
+    background: rgba(255,255,255,.1);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,.2);
+  }
+  .work-tag.pink { background: var(--pink); border-color: var(--pink); }
+  .work-tag.lime { background: var(--lime); color: var(--ink); border-color: var(--lime); }
+
+  /* ── EDUCATION ── */
+  #education { background: var(--cream); }
+  .edu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .edu-card {
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    position: relative;
+    transition: transform .25s, box-shadow .25s;
+    overflow: hidden;
+  }
+  .edu-card.univ { background: var(--pink-soft); box-shadow: 6px 6px 0 var(--pink); }
+  .edu-card.smk { background: var(--lime-soft); box-shadow: 6px 6px 0 var(--lime); }
+  .edu-card:hover { transform: translate(-4px, -4px); }
+  .edu-card.univ:hover { box-shadow: 10px 10px 0 var(--pink); }
+  .edu-card.smk:hover { box-shadow: 10px 10px 0 var(--lime); }
+  .edu-badge {
+    position: absolute; top: 16px; right: 16px;
+    font-size: .7rem; font-weight: 700;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 50px;
+    background: var(--ink); color: #fff;
+  }
+  .edu-icon { font-size: 2.5rem; margin-bottom: .5rem; }
+  .edu-degree { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--ink); margin-bottom: .2rem; }
+  .edu-school { font-size: .9rem; color: var(--slate-600); margin-bottom: .6rem; font-weight: 500; }
+  .edu-gpa {
+    display: inline-block;
+    background: var(--ink);
+    color: #fff;
+    font-weight: 700;
+    font-size: .8rem;
+    padding: 4px 16px;
+    border-radius: 50px;
+  }
+  .edu-period { font-size: .78rem; color: var(--slate-600); margin-top: .5rem; font-weight: 600; }
+  .edu-desc { font-size: .85rem; color: var(--slate-600); margin-top: .8rem; line-height: 1.6; }
+
+  /* ── CERTIFICATIONS (dengan percikan profesional) ── */
+  #certifications { background: var(--white); max-width: 100%; padding: 100px 5vw; }
+  #certifications > .inner { max-width: 1200px; margin: 0 auto; }
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.2rem;
+  }
+  .cert-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1.4rem 1.5rem;
+    background: var(--cream);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-md);
+    box-shadow: 4px 4px 0 var(--ink);
+    transition: all .3s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  /* Percikan profesional: gradient glow */
+  .cert-item::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,77,141,.15), transparent);
+    transition: left .6s ease;
+    z-index: 0;
+  }
+  .cert-item:hover::before { left: 100%; }
+  .cert-item:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 8px 8px 0 var(--pink);
+    background: var(--pink-soft);
+  }
+  .cert-item::after {
+    content: '👁️ Lihat';
+    position: absolute;
+    bottom: 12px; right: 16px;
+    font-size: .68rem;
+    font-weight: 700;
+    color: var(--pink);
+    opacity: 0;
+    transition: opacity .25s, transform .25s;
+    z-index: 1;
+  }
+  .cert-item:hover::after { opacity: 1; transform: scale(1.1); }
+  .cert-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    border: 2px solid var(--ink);
+    position: relative;
+    z-index: 1;
+  }
+  .cert-icon.blue { background: var(--blue); }
+  .cert-icon.teal { background: var(--teal); }
+  .cert-icon.amber { background: var(--yellow); color: var(--ink); }
+  .cert-icon.rose { background: var(--pink); }
+  .cert-icon.purple { background: var(--purple); }
+  /* Percikan: glow pulse pada icon */
+  .cert-item:hover .cert-icon {
+    animation: certGlow 1.5s ease-in-out infinite;
+  }
+  @keyframes certGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255,77,141,.6); }
+    50% { box-shadow: 0 0 0 8px rgba(255,77,141,0); }
+  }
+  .cert-info { flex: 1; position: relative; z-index: 1; }
+  .cert-name { font-size: .9rem; font-weight: 700; color: var(--ink); line-height: 1.3; }
+  .cert-issuer { font-size: .78rem; color: var(--slate-600); margin-top: 2px; }
+  .cert-date { font-size: .72rem; color: var(--slate-400); }
+  .cert-id { font-size: .68rem; color: var(--slate-400); font-family: monospace; margin-top: 2px; }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(10,10,10,.88);
+    backdrop-filter: blur(10px);
+    z-index: 999;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    animation: fadeIn .3s ease;
+  }
+  .modal-overlay.active { display: flex; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .modal-content {
+    background: var(--cream);
+    border: 3px solid var(--ink);
+    border-radius: var(--radius-lg);
+    max-width: 720px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 2.2rem;
+    position: relative;
+    box-shadow: 10px 10px 0 var(--pink);
+  }
+  .modal-close {
+    position: absolute;
+    top: 14px; right: 18px;
+    background: var(--ink);
+    color: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    width: 38px; height: 38px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all .2s;
+    display: flex; align-items: center; justify-content: center;
+    line-height: 1;
+    font-weight: 700;
+    z-index: 5;
+  }
+  .modal-close:hover { background: var(--pink); transform: rotate(90deg); }
+  .modal-title { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--ink); margin-bottom: .3rem; padding-right: 2rem; }
+  .modal-sub { color: var(--slate-600); font-size: .85rem; margin-bottom: 1.2rem; font-weight: 500; }
+  .modal-image {
+    width: 100%;
+    border-radius: var(--radius-sm);
+    border: 2px solid var(--ink);
+    margin: .5rem 0 1rem;
+    overflow: hidden;
+    background: var(--white);
+    min-height: 200px;
+  }
+  .modal-image img { width: 100%; height: auto; display: block; }
+  .modal-placeholder {
+    padding: 3rem 2rem;
+    text-align: center;
+    color: var(--slate-400);
+  }
+  .modal-placeholder .big { font-size: 3.5rem; display: block; margin-bottom: 1rem; }
+  .modal-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .6rem 1.5rem;
+    background: var(--white);
+    padding: 1.2rem 1.4rem;
+    border-radius: var(--radius-sm);
+    border: 2px solid var(--ink);
+    margin-top: .5rem;
+  }
+  .modal-details .label { font-size: .68rem; font-weight: 700; color: var(--slate-400); text-transform: uppercase; letter-spacing: .08em; }
+  .modal-details .value { font-size: .85rem; color: var(--ink); font-weight: 600; }
+  .modal-details .value a { color: var(--pink); text-decoration: none; }
+  .modal-details .value a:hover { text-decoration: underline; }
+  .modal-btn {
+    display: inline-block;
+    margin-top: 1.2rem;
+    padding: 11px 26px;
+    background: var(--ink);
+    color: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: .85rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all .2s;
+    box-shadow: 4px 4px 0 var(--pink);
+  }
+  .modal-btn:hover { background: var(--pink); border-color: var(--pink); transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+
+  /* ── IMAGE FULLSCREEN MODAL ── */
+  .img-modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,.95);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    animation: fadeIn .3s;
+  }
+  .img-modal.active { display: flex; }
+  .img-modal img {
+    max-width: 90vw;
+    max-height: 85vh;
+    border-radius: var(--radius-md);
+    border: 3px solid var(--pink);
+    box-shadow: 0 0 60px rgba(255,77,141,.5);
+    animation: zoomIn .4s ease;
+  }
+  @keyframes zoomIn {
+    from { transform: scale(.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .img-modal-close {
+    position: absolute;
+    top: 24px; right: 32px;
+    background: var(--pink);
+    color: #fff;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    width: 44px; height: 44px;
+    font-size: 1.4rem;
+    cursor: pointer;
+    font-weight: 700;
+    transition: transform .2s;
+  }
+  .img-modal-close:hover { transform: rotate(90deg) scale(1.1); }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--pink);
+    color: #fff;
+    max-width: 100%;
+    padding: 100px 5vw;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  #contact > .inner { max-width: 700px; margin: 0 auto; position: relative; z-index: 2; }
+  #contact .section-tag {
+    display: inline-block;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    background: var(--ink);
+    color: #fff;
+    padding: 6px 18px;
+    border-radius: 50px;
+    margin-bottom: 1.5rem;
+  }
+  #contact h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    margin-bottom: 1rem;
+    color: #fff;
+    line-height: 1.1;
+    font-weight: 700;
+  }
+  #contact h2 .outline {
+    -webkit-text-stroke: 2px #fff;
+    color: transparent;
+  }
+  #contact p { color: rgba(255,255,255,.9); font-size: 1rem; margin-bottom: 2rem; }
+  .contact-links {
+    display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap;
+  }
+  .contact-link {
+    display: inline-flex; align-items: center; gap: .6rem;
+    background: var(--ink);
+    border: 2px solid var(--ink);
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 26px;
+    border-radius: 50px;
+    font-size: .875rem;
+    font-weight: 700;
+    transition: all .25s;
+    box-shadow: 4px 4px 0 rgba(0,0,0,.3);
+  }
+  .contact-link:hover { background: var(--lime); color: var(--ink); border-color: var(--ink); transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+  .contact-link svg { flex-shrink: 0; }
+
+  footer {
+    background: var(--ink);
+    color: #fff;
+    text-align: center;
+    padding: 2rem;
+    font-size: .85rem;
+  }
+  footer .heart { color: var(--pink); }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    #hero { grid-template-columns: 1fr; padding-top: 100px; gap: 3rem; text-align: center; }
+    .hero-photo { order: -1; }
+    .hero-cta { justify-content: center; }
+    .hero-stats { justify-content: center; }
+    .hero-desc { margin-left: auto; margin-right: auto; }
+    .about-grid { grid-template-columns: 1fr; }
+    .exp-grid { grid-template-columns: 1fr; }
+    .edu-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 768px) {
+    nav { padding: 0 4vw; height: 62px; }
+    .nav-links {
+      display: none;
+      flex-direction: column;
+      position: absolute; top: 62px; left: 0; right: 0;
+      background: var(--cream);
+      padding: 1.2rem 5vw;
+      border-bottom: 2px solid var(--ink);
+      gap: .8rem;
+    }
+    .nav-links.open { display: flex; }
+    .nav-hamburger { display: flex; }
+    .photo-wrap { width: 240px; }
+    .photo-sticker { font-size: .65rem; padding: 5px 10px; }
+    .sticker-1 { left: -5%; }
+    .sticker-2 { right: -5%; }
+    .sticker-3 { left: -5%; }
+    section { padding: 70px 5vw; }
+    .modal-content { padding: 1.5rem; margin: 1rem; }
+    .modal-details { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1rem; }
+    .stat { padding-right: 1rem; }
+    .stat-num { font-size: 1.6rem; }
+    .journey-item { flex: 0 0 260px; }
+  }
+
+/* =========================================================
+   LUXURY 3D / GLASSMORPHISM UPGRADE
+   ========================================================= */
+:root{
+  --glass: rgba(255,255,255,.12);
+  --glass-strong: rgba(255,255,255,.20);
+  --glass-border: rgba(255,255,255,.32);
+  --glow-pink: rgba(255,77,141,.55);
+  --glow-purple: rgba(168,85,247,.45);
+  --glow-cyan: rgba(34,211,238,.38);
+  --lux-shadow: 0 30px 90px rgba(10,10,10,.16);
+}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(circle at 15% 15%, rgba(255,77,141,.13), transparent 28%),
+    radial-gradient(circle at 85% 10%, rgba(168,85,247,.12), transparent 25%),
+    radial-gradient(circle at 50% 85%, rgba(20,184,166,.08), transparent 28%),
+    var(--cream);
+}
+body::before{
+  content:"";
+  position:fixed; inset:0; pointer-events:none; z-index:-2;
+  background:
+    linear-gradient(rgba(10,10,10,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(10,10,10,.025) 1px,transparent 1px);
+  background-size:42px 42px;
+  mask-image:linear-gradient(to bottom,black,transparent 90%);
+}
+body::after{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:9998;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.12), transparent 18%);
+  mix-blend-mode:screen;
+}
+#luxury-particles{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.lux-particle{
+  position:absolute;width:4px;height:4px;border-radius:50%;
+  background:rgba(255,255,255,.65);
+  box-shadow:0 0 14px rgba(255,255,255,.75);
+  animation:luxFloat linear infinite;
+}
+@keyframes luxFloat{from{transform:translate3d(0,110vh,0) scale(.5);opacity:0}15%{opacity:.8}85%{opacity:.55}to{transform:translate3d(var(--drift),-15vh,0) scale(1.25);opacity:0}}
+.lux-orb{
+  position:absolute;border-radius:50%;pointer-events:none;filter:blur(1px);
+  background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.85),rgba(255,77,141,.28) 25%,rgba(168,85,247,.12) 60%,transparent 72%);
+  box-shadow:0 0 80px rgba(255,77,141,.18);
+  animation:orbFloat 8s ease-in-out infinite;
+}
+@keyframes orbFloat{50%{transform:translate3d(0,-24px,0) scale(1.05)}}
+
+nav{
+  background:rgba(253,246,236,.62)!important;
+  backdrop-filter:blur(24px) saturate(170%)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(170%);
+  border-bottom:1px solid rgba(10,10,10,.12)!important;
+  box-shadow:0 10px 35px rgba(10,10,10,.06);
+}
+.nav-logo{filter:drop-shadow(0 4px 10px rgba(255,77,141,.18))}
+.nav-links a{transition:transform .25s,color .25s,filter .25s}
+.nav-links a:hover{transform:translateY(-2px);filter:drop-shadow(0 5px 12px var(--glow-pink))}
+
+#hero{
+  perspective:1400px;
+  transform-style:preserve-3d;
+  min-height:100vh;
+}
+.hero-text{transform:translateZ(35px)}
+.hero-text h1{text-shadow:0 18px 50px rgba(10,10,10,.10)}
+.hero-photo{perspective:1200px}
+.photo-wrap{
+  transform-style:preserve-3d;
+  transition:transform .18s ease-out;
+  filter:drop-shadow(0 35px 55px rgba(10,10,10,.18));
+}
+.photo-frame{
+  backdrop-filter:blur(18px) saturate(140%);
+  box-shadow:12px 12px 0 var(--ink), 0 35px 80px rgba(255,77,141,.18), inset 0 1px 0 rgba(255,255,255,.7)!important;
+  transform-style:preserve-3d;
+}
+.photo-frame::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.36),transparent 25%,transparent 65%,rgba(255,255,255,.08));
+  mix-blend-mode:screen;
+}
+.photo-sticker,.photo-badge{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.photo-sticker{box-shadow:0 14px 35px rgba(10,10,10,.14),3px 3px 0 var(--ink)!important}
+.photo-badge{box-shadow:0 15px 35px rgba(10,10,10,.15),4px 4px 0 var(--ink)!important}
+
+.help-card,.tool-box,.exp-card,.edu-card,.cert-item,.work-card{
+  transform-style:preserve-3d;
+  will-change:transform;
+}
+.help-card,.tool-box,.exp-card,.edu-card,.cert-item{
+  box-shadow:0 18px 45px rgba(10,10,10,.08), inset 0 1px 0 rgba(255,255,255,.7);
+}
+.help-card:hover,.tool-box:hover,.exp-card:hover,.edu-card:hover,.cert-item:hover{
+  box-shadow:0 28px 70px rgba(10,10,10,.16), inset 0 1px 0 rgba(255,255,255,.8);
+}
+.help-card::after,.tool-box::after,.exp-card::after,.edu-card::after,.cert-item::after,.work-card::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(120deg,rgba(255,255,255,.22),transparent 35%,rgba(255,255,255,.05));
+  opacity:.55;mix-blend-mode:screen;
+}
+.about-quote{
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  box-shadow:8px 8px 0 var(--pink),0 30px 70px rgba(10,10,10,.18)!important;
+  overflow:hidden;
+}
+.about-quote::after{
+  content:"";position:absolute;width:180px;height:180px;right:-55px;bottom:-65px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,77,141,.5),transparent 70%);
+  filter:blur(12px);animation:orbFloat 6s ease-in-out infinite;
+}
+#projects{
+  position:relative;
+  background:
+    radial-gradient(circle at 20% 20%,rgba(255,77,141,.15),transparent 30%),
+    radial-gradient(circle at 80% 75%,rgba(168,85,247,.15),transparent 32%),
+    var(--ink)!important;
+  overflow:hidden;
+}
+#projects::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.04),transparent 30%,rgba(255,255,255,.025));
+}
+.work-card{
+  background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.025))!important;
+  border:1px solid rgba(255,255,255,.20)!important;
+  backdrop-filter:blur(22px) saturate(130%);
+  -webkit-backdrop-filter:blur(22px) saturate(130%);
+  box-shadow:0 24px 70px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.12)!important;
+}
+.work-card:hover{
+  transform:translateY(-10px) scale(1.015);
+  box-shadow:0 35px 90px rgba(0,0,0,.4),0 0 45px rgba(255,77,141,.15)!important;
+}
+.work-photo{background:linear-gradient(135deg,rgba(255,77,141,.22),rgba(168,85,247,.20))!important}
+#contact{
+  background:
+    radial-gradient(circle at 20% 10%,rgba(255,255,255,.22),transparent 28%),
+    radial-gradient(circle at 85% 80%,rgba(168,85,247,.20),transparent 30%),
+    var(--pink)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25);
+}
+#contact::before{
+  content:"";position:absolute;inset:-40%;pointer-events:none;
+  background:conic-gradient(from 0deg,transparent,rgba(255,255,255,.12),transparent 22%);
+  animation:luxSpin 14s linear infinite;
+}
+@keyframes luxSpin{to{transform:rotate(360deg)}}
+
+.reveal{filter:blur(6px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.75,.2,1),filter .8s ease}
+.reveal.visible{filter:blur(0)}
+[data-tilt]{transition:transform .18s ease-out,box-shadow .25s ease}
+.lux-glass{
+  background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.22);
+  backdrop-filter:blur(18px) saturate(150%);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);
+}
+#scroll-progress{
+  position:fixed;top:0;left:0;width:100%;height:3px;z-index:10000;
+  transform-origin:left;transform:scaleX(0);
+  background:linear-gradient(90deg,var(--pink),var(--purple),var(--teal),var(--lime));
+  box-shadow:0 0 18px rgba(255,77,141,.7);
+}
+#back-top{
+  position:fixed;right:24px;bottom:24px;z-index:200;
+  width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);
+  background:rgba(10,10,10,.68);color:#fff;backdrop-filter:blur(18px);
+  display:grid;place-items:center;cursor:pointer;opacity:0;transform:translateY(15px);
+  transition:.3s;box-shadow:0 15px 40px rgba(0,0,0,.2);
+}
+#back-top.show{opacity:1;transform:none}
+#back-top:hover{transform:translateY(-4px) scale(1.06);background:var(--pink)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+}
+
+
+.lux-status{
+  display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;
+  padding:7px 13px;border-radius:999px;font-size:.68rem;font-weight:800;
+  letter-spacing:.08em;text-transform:uppercase;
+  background:rgba(255,255,255,.42);border:1px solid rgba(10,10,10,.14);
+  box-shadow:0 10px 25px rgba(10,10,10,.06),inset 0 1px 0 rgba(255,255,255,.8);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+}
+.lux-status span{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal);animation:pulse 1.8s infinite}
+@media(max-width:900px){.lux-status{justify-content:center}}
+
+</style>
+</head>
+<body>
+
+<div id="scroll-progress"></div>
+<div id="luxury-particles" aria-hidden="true"></div>
+<button id="back-top" aria-label="Kembali ke atas">↑</button>
+
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo"><span class="dot"></span>Sandika</a>
+  <button class="nav-hamburger" onclick="this.nextElementSibling.classList.toggle('open')" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links">
+    <li><a href="#about" onclick="closeNav()">About</a></li>
+    <li><a href="#skills" onclick="closeNav()">Skills</a></li>
+    <li><a href="#journey" onclick="closeNav()">Journey</a></li>
+    <li><a href="#experience" onclick="closeNav()">Experience</a></li>
+    <li><a href="#projects" onclick="closeNav()">Works</a></li>
+    <li><a href="#education" onclick="closeNav()">Education</a></li>
+    <li><a href="#certifications" onclick="closeNav()">Certifications</a></li>
+    <li><a href="#contact" onclick="closeNav()">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <span class="deco" style="top:15%; left:0; font-size:2rem;">✨</span>
+  <span class="deco spin" style="top:25%; right:5%; font-size:1.8rem;">⚡</span>
+  <span class="deco pulse" style="bottom:15%; left:5%; font-size:1.8rem;">💫</span>
+
+  <div class="hero-text">
+    <div class="hero-badge">🎓 Fresh Graduate · AI & ML</div>
+    <h1>Sandika<br><span class="pink">Jayasri</span></h1>
+    <p class="hero-role">Machine Learning Enthusiast · <span class="hl">Data Analyst</span> · Tangerang</p>
+    <p class="hero-desc">
+      Lulusan Teknik Informatika dengan spesialisasi <strong>Artificial Intelligence & Machine Learning</strong>. Berpengalaman dalam pengembangan model prediktif, analisis sentimen, dan data preprocessing.
+    </p>
+    <div class="lux-status"><span></span> Interactive 3D Experience</div>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">📩 Hubungi Saya</a>
+      <a href="#projects" class="btn-ghost">📂 Lihat Karya</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">3.84</span><span class="stat-label">IPK / 4.00</span></div>
+      <div class="stat"><span class="stat-num">5+</span><span class="stat-label">Pengalaman</span></div>
+      <div class="stat"><span class="stat-num">9+</span><span class="stat-label">Sertifikasi</span></div>
+    </div>
+  </div>
+
+  <div class="hero-photo">
+    <div class="photo-wrap">
+      <div class="photo-sticker sticker-1">👋 Hello!</div>
+      <div class="photo-sticker sticker-2">💼 Open to Work</div>
+      <div class="photo-sticker sticker-3">🎯 AI & ML</div>
+      <div class="photo-frame">
+        <!-- ============================================ -->
+        <!-- GANTI FOTO PROFIL: FOTO_PROFIL.jpg           -->
+        <!-- Ganti src="" dengan nama file foto Anda      -->
+        <!-- ============================================ -->
+        <img src="FOTO_PROFIL.jpeg" alt="Sandika Jayasri"
+             onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Sandika+Jayasri&size=500&background=ffd6e5&color=0a0a0a&font-size=0.4&bold=true';">
+      </div>
+      <div class="photo-badge">✨ Sandika Jayasri</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<div id="about">
+<div class="inner">
+  <div class="sec-head reveal">
+    <div class="sec-num">01</div>
+    <h2 class="sec-title">About <span class="hl">Me</span></h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>
+        Hai! Saya <span class="highlight">Sandika Jayasri</span>, seorang <span class="pink-hl">Fresh Graduate</span> Teknik Informatika dari Universitas Islam Syekh-Yusuf Tangerang dengan spesialisasi di bidang <strong>Artificial Intelligence (AI)</strong> dan <strong>Machine Learning</strong>.
+      </p>
+      <p>
+        Saya memiliki pengalaman langsung dalam mengembangkan model machine learning berbasis Python, khususnya menggunakan <strong>K-Means Clustering</strong> dan <strong>Naïve Bayes</strong>. Portofolio teknis saya menonjolkan <em>data preprocessing</em> yang teliti dan <em>Exploratory Data Analysis (EDA)</em>.
+      </p>
+      <p>
+        Selain pemrosesan data, saya juga merancang antarmuka aplikasi desktop dengan pendekatan <strong>wireframe geometris monokrom</strong>. Saya pembelajar proaktif yang tervalidasi oleh sertifikasi <strong>Junior Programmer (BNSP)</strong> serta berbagai kredensial di bidang SQL, AWS, dan Web Development dari Dicoding.
+      </p>
+      <div class="about-tags">
+        <span class="tag">🧠 Machine Learning</span>
+        <span class="tag lime">🐍 Python</span>
+        <span class="tag purple">📊 Data Analytics</span>
+        <span class="tag">🗄️ SQL</span>
+        <span class="tag lime">🎨 UI/UX</span>
+        <span class="tag purple">☁️ AWS Cloud</span>
+      </div>
+    </div>
+    <div class="about-quote reveal">
+      <p>Saya percaya bahwa data yang terstruktur dengan baik adalah fondasi dari setiap solusi AI yang berdampak. Mari berkolaborasi untuk menciptakan sesuatu yang bermakna!</p>
+      <div class="sign">— Sandika Jayasri</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <span class="deco" style="top:10%; right:2%; font-size:1.6rem;">🌟</span>
+  <div class="sec-head reveal">
+    <div class="sec-num">02</div>
+    <h2 class="sec-title">What I Can <span class="hl">Help You With</span></h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="help-grid">
+    <div class="help-card c1 reveal">
+      <div class="help-icon">🤖</div>
+      <div class="help-title">Machine Learning</div>
+      <div class="help-desc">Pengembangan model prediktif (K-Means, Naïve Bayes) dengan Python dan Scikit-learn.</div>
+    </div>
+    <div class="help-card c2 reveal">
+      <div class="help-icon">📊</div>
+      <div class="help-title">Data Analytics</div>
+      <div class="help-desc">EDA, data preprocessing, data harmonization, dan visualisasi data yang insightfull.</div>
+    </div>
+    <div class="help-card c3 reveal">
+      <div class="help-icon">🗄️</div>
+      <div class="help-title">Database & SQL</div>
+      <div class="help-desc">Perancangan database, query SQL, dan manajemen data untuk sistem informasi.</div>
+    </div>
+    <div class="help-card c4 reveal">
+      <div class="help-icon">🎨</div>
+      <div class="help-title">UI/UX Design</div>
+      <div class="help-desc">Perancangan wireframe geometris monokrom untuk aplikasi desktop dan web.</div>
+    </div>
+  </div>
+
+  <div style="margin-top: 4rem;">
+    <div class="sec-head reveal">
+      <div class="sec-num">03</div>
+      <h2 class="sec-title">Tools I <span class="hl">Work With</span></h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="tools-grid">
+      <div class="tool-box reveal">
+        <h4><span class="bar"></span>AI & Data</h4>
+        <div class="tool-icons">
+          <span class="tool-chip">🐍 Python</span>
+          <span class="tool-chip">📊 Pandas</span>
+          <span class="tool-chip">🤖 Scikit-learn</span>
+          <span class="tool-chip">📈 Excel</span>
+        </div>
+      </div>
+      <div class="tool-box reveal">
+        <h4><span class="bar"></span>Web & Database</h4>
+        <div class="tool-icons">
+          <span class="tool-chip">🌐 HTML/CSS</span>
+          <span class="tool-chip">⚡ JavaScript</span>
+          <span class="tool-chip">🗄️ SQL</span>
+          <span class="tool-chip">☁️ AWS</span>
+        </div>
+      </div>
+      <div class="tool-box reveal">
+        <h4><span class="bar"></span>Design & Productivity</h4>
+        <div class="tool-icons">
+          <span class="tool-chip">🎨 Canva</span>
+          <span class="tool-chip">📐 Wireframe</span>
+          <span class="tool-chip">📋 Manajemen Proyek</span>
+          <span class="tool-chip">🤝 Teamwork</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISUAL JOURNEY (TIMELINE FOTO) -->
+<div id="journey">
+<div class="inner">
+  <div class="sec-head reveal">
+    <div class="sec-num">04</div>
+    <h2 class="sec-title">Visual <span class="hl">Journey</span></h2>
+    <div class="sec-line"></div>
+  </div>
+  <p style="color:var(--slate-600); margin-bottom:1rem; font-size:.95rem;" class="reveal">✨ Geser untuk melihat momen-momen penting dalam perjalanan saya.</p>
+  <div class="journey-track">
+
+    <!-- ============================================ -->
+    <!-- GANTI FOTO: FOTO_JOURNEY_1.jpg              -->
+    <!-- ============================================ -->
+    <div class="journey-item reveal">
+      <div class="journey-photo">
+        <img src="FOTO_JOURNEY_awal_it.jpeg" alt="Momen 1"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="photo-placeholder" style="display:none;">
+          <span class="big">📸</span>
+          <strong>FOTO_JOURNEY_awal_it.jpeg</strong>
+          <small>Ganti dengan nama file foto Anda</small>
+        </div>
+      </div>
+      <div class="journey-caption">Awal Perjalanan di IT</div>
+      <div class="journey-date">2020</div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- GANTI FOTO: FOTO_JOURNEY_2.jpg              -->
+    <!-- ============================================ -->
+    <div class="journey-item reveal">
+      <div class="journey-photo">
+        <img src="FOTO_JOURNEY_jaringan.jpeg" alt="Momen 2"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="photo-placeholder" style="display:none;">
+          <span class="big">📸</span>
+          <strong>FOTO_JOURNEY_jaringan.jpeg</strong>
+          <small>Ganti dengan nama file foto Anda</small>
+        </div>
+      </div>
+      <div class="journey-caption">Praktik Jaringan & Networking</div>
+      <div class="journey-date">2021</div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- GANTI FOTO: FOTO_JOURNEY_3.jpg              -->
+    <!-- ============================================ -->
+    <div class="journey-item reveal">
+      <div class="journey-photo">
+        <img src="FOTO_JOURNEY_3d_print.jpeg" alt="Momen 3"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="photo-placeholder" style="display:none;">
+          <span class="big">📸</span>
+          <strong>FOTO_JOURNEY_3d_print.jpeg</strong>
+          <small>Ganti dengan nama file foto Anda</small>
+        </div>
+      </div>
+      <div class="journey-caption">3D Printing Operator</div>
+      <div class="journey-date">2022</div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- GANTI FOTO: FOTO_JOURNEY_4.jpg              -->
+    <!-- ============================================ -->
+    <div class="journey-item reveal">
+      <div class="journey-photo">
+        <img src="FOTO_JOURNEY_kuliah_ti.jpeg" alt="Momen 4"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="photo-placeholder" style="display:none;">
+          <span class="big">📸</span>
+          <strong>FOTO_JOURNEY_kuliah_ti.jpeg</strong>
+          <small>Ganti dengan nama file foto Anda</small>
+        </div>
+      </div>
+      <div class="journey-caption">Kuliah Teknik Informatika</div>
+      <div class="journey-date">2023</div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- GANTI FOTO: FOTO_JOURNEY_5.jpg              -->
+    <!-- ============================================ -->
+    <div class="journey-item reveal">
+      <div class="journey-photo">
+        <img src="FOTO_JOURNEY_kkk.jpeg" alt="Momen 5"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="photo-placeholder" style="display:none;">
+          <span class="big">📸</span>
+          <strong>FOTO_JOURNEY_kkk.jpeg</strong>
+          <small>Ganti dengan nama file foto Anda</small>
+        </div>
+      </div>
+      <div class="journey-caption">Program KKK Desa Sukamanah</div>
+      <div class="journey-date">2025</div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- GANTI FOTO: FOTO_JOURNEY_6.jpg              -->
+    <!-- ============================================ -->
+    <div class="journey-item reveal">
+      <div class="journey-photo">
+        <img src="FOTO_JOURNEY_ews.jpeg" alt="Momen 6"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="photo-placeholder" style="display:none;">
+          <span class="big">📸</span>
+          <strong>FOTO_JOURNEY_ews.jpeg</strong>
+          <small>Ganti dengan nama file foto Anda</small>
+        </div>
+      </div>
+      <div class="journey-caption">Pengembangan EWS Desktop</div>
+      <div class="journey-date">2026</div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<!-- EXPERIENCE -->
+<div id="experience">
+<div class="inner">
+  <div class="sec-head reveal">
+    <div class="sec-num">05</div>
+    <h2 class="sec-title">Experience</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="exp-grid">
+
+    <!-- ============================================ -->
+    <!-- GANTI FOTO: FOTO_EWS.jpg                    -->
+    <!-- ============================================ -->
+    <div class="exp-card reveal">
+      <div class="exp-photo">
+        <span class="exp-badge">📸 REAL WORK</span>
+        <img src="FOTO_EWS.jpg" alt="EWS Development"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="photo-placeholder" style="display:none;">
+          <span class="big">📸</span>
+          <strong>FOTO_EWS.jpg</strong>
+          <small>Dokumentasi EWS / SMA Sunan Bonang</small>
+        </div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-date">Okt 2025 – Jan 2026</div>
+        <div class="exp-role">Asisten Data Akademik & Pengembang EWS</div>
+        <div class="exp-company">SMA Sunan Bonang – Tangerang</div>
+        <ul class="exp-list">
+          <li>Mengembangkan aplikasi desktop <strong>Student Early Warning System (EWS)</strong>.</li>
+          <li>Melakukan data harmonisasi dan preprocessing untuk dataset akademik.</li>
+          <li>Merancang UI/UX dengan wireframe monokrom geometris.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- GANTI FOTO: FOTO_KKK.jpg                    -->
+    <!-- ============================================ -->
+    <div class="exp-card reveal">
+      <div class="exp-photo">
+        <span class="exp-badge">📸 REAL WORK</span>
+        <img src="FOTO_KKK.jpg" alt="KKK Desa Sukamanah"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="photo-placeholder" style="display:none;">
+          <span class="big">📸</span>
+          <strong>FOTO_KKK.jpg</strong>
+          <small>Kegiatan KKK Desa Sukamanah</small>
+        </div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-date">Agu 2025 – Sep 2025</div>
+        <div class="exp-role">Anggota Program Pemberdayaan Masyarakat</div>
+        <div class="exp-company">Desa Sukamanah – KKK UNIS</div>
+        <ul class="exp-list">
+          <li>Memfasilitasi pendaftaran NIB untuk 20 UMKM lokal.</li>
+          <li>Mendesain banner promosi dan memvalidasi data 105 KK.</li>
+          <li>Mendukung divisi pendidikan dengan materi pembelajaran.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- GANTI FOTO: FOTO_3D.jpg                     -->
+    <!-- ============================================ -->
+    <div class="exp-card reveal">
+      <div class="exp-photo">
+        <span class="exp-badge">📸 REAL WORK</span>
+        <img src="FOTO_3D.jpg" alt="3D Printing"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="photo-placeholder" style="display:none;">
+          <span class="big">📸</span>
+          <strong>FOTO_3D.jpg</strong>
+          <small>Proses 3D Printing</small>
+        </div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-date">Des 2021 – Jan 2022</div>
+        <div class="exp-role">Operator 3D Printing</div>
+        <div class="exp-company">PT Proinnov Teknologi Indonesia</div>
+        <ul class="exp-list">
+          <li>Mengoperasikan mesin 3D printing untuk 100+ cetakan presisi tinggi.</li>
+          <li>Melakukan QA visual dan perawatan preventif mesin.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- GANTI FOTO: FOTO_NETWORK.jpg                -->
+    <!-- ============================================ -->
+    <div class="exp-card reveal">
+      <div class="exp-photo">
+        <span class="exp-badge">📸 REAL WORK</span>
+        <img src="FOTO_NETWORK.jpg" alt="Network Installation"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="photo-placeholder" style="display:none;">
+          <span class="big">📸</span>
+          <strong>FOTO_NETWORK.jpg</strong>
+          <small>Instalasi Jaringan</small>
+        </div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-date">Nov 2020 – Jan 2021</div>
+        <div class="exp-role">IT Network Technician (Internship)</div>
+        <div class="exp-company">PT AMD Jaya Abadi (PRIMANET)</div>
+        <ul class="exp-list">
+          <li>Instalasi dan konfigurasi jaringan (MikroTik, Ubiquiti) di 20+ lokasi.</li>
+          <li>Troubleshooting dan maintenance jaringan.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<!-- PROJECTS -->
+<div id="projects">
+<div class="inner">
+  <div class="sec-head reveal">
+    <div class="sec-num">06</div>
+    <h2 class="sec-title">Featured <span class="hl">Works</span></h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="works-grid">
+
+    <!-- ============================================ -->
+    <!-- GANTI FOTO: FOTO_SENTIMEN.jpg               -->
+    <!-- ============================================ -->
+    <div class="work-card reveal">
+      <div class="work-photo">
+        <span class="work-overlay">📸 Project</span>
+        <img src="FOTO_SENTIMEN.jpg" alt="Analisis Sentimen Pilkada 2024"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="photo-placeholder" style="display:none;">
+          <span class="big">📸</span>
+          <strong>FOTO_SENTIMEN.jpg</strong>
+          <small>Visualisasi data sentimen</small>
+        </div>
+      </div>
+      <div class="work-body">
+        <div class="work-num">01.</div>
+        <div class="work-emoji">🗳️</div>
+        <div class="work-title">Analisis Sentimen Pilkada 2024</div>
+        <div class="work-desc">Penulis Utama jurnal ilmiah yang menganalisis opini masyarakat di Twitter terhadap Pilkada 2024 menggunakan algoritma Naïve Bayes.</div>
+        <div class="work-tags">
+          <span class="work-tag pink">Machine Learning</span>
+          <span class="work-tag">Python</span>
+          <span class="work-tag lime">Jurnal</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- GANTI FOTO: FOTO_EWS_APP.jpg                -->
+    <!-- ============================================ -->
+    <div class="work-card reveal">
+      <div class="work-photo">
+        <span class="work-overlay">📸 Project</span>
+        <img src="FOTO_EWS_APP.jpg" alt="Student Early Warning System"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="photo-placeholder" style="display:none;">
+          <span class="big">📸</span>
+          <strong>FOTO_EWS_APP.jpg</strong>
+          <small>Screenshot aplikasi EWS Desktop</small>
+        </div>
+      </div>
+      <div class="work-body">
+        <div class="work-num">02.</div>
+        <div class="work-emoji">⚠️</div>
+        <div class="work-title">Student Early Warning System</div>
+        <div class="work-desc">Aplikasi desktop untuk monitoring akademik siswa dengan UI wireframe monokrom geometris dan integrasi database SQL.</div>
+        <div class="work-tags">
+          <span class="work-tag pink">Desktop App</span>
+          <span class="work-tag">UI/UX</span>
+          <span class="work-tag lime">SQL</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- GANTI FOTO: FOTO_AR.jpg                     -->
+    <!-- ============================================ -->
+    <div class="work-card reveal">
+      <div class="work-photo">
+        <span class="work-overlay">📸 Project</span>
+        <img src="FOTO_AR.jpg" alt="Augmented Reality"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="photo-placeholder" style="display:none;">
+          <span class="big">📸</span>
+          <strong>FOTO_AR.jpg</strong>
+          <small>Proyek Augmented Reality</small>
+        </div>
+      </div>
+      <div class="work-body">
+        <div class="work-num">03.</div>
+        <div class="work-emoji">📚</div>
+        <div class="work-title">Augmented Reality dalam Pembelajaran</div>
+        <div class="work-desc">Penulis Pendamping jurnal tentang dampak Augmented Reality sebagai media pembelajaran inovatif di tingkat pendidikan atas.</div>
+        <div class="work-tags">
+          <span class="work-tag pink">AR</span>
+          <span class="work-tag">Edukasi</span>
+          <span class="work-tag lime">Jurnal</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- GANTI FOTO: FOTO_IOT.jpg                    -->
+    <!-- ============================================ -->
+    <div class="work-card reveal">
+      <div class="work-photo">
+        <span class="work-overlay">📸 Project</span>
+        <img src="FOTO_IOT.jpg" alt="IoT Penyiraman Otomatis"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="photo-placeholder" style="display:none;">
+          <span class="big">📸</span>
+          <strong>FOTO_IOT.jpg</strong>
+          <small>Sistem penyiraman otomatis</small>
+        </div>
+      </div>
+      <div class="work-body">
+        <div class="work-num">04.</div>
+        <div class="work-emoji">🌿</div>
+        <div class="work-title">Sistem Penyiraman Otomatis (IoT)</div>
+        <div class="work-desc">Purwarupa sistem berbasis sensor kelembaban tanah dan mikrokontroler Arduino untuk penyiraman otomatis.</div>
+        <div class="work-tags">
+          <span class="work-tag pink">IoT</span>
+          <span class="work-tag">Arduino</span>
+          <span class="work-tag lime">Hardware</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- GANTI FOTO: FOTO_UNDIAN.jpg                 -->
+    <!-- ============================================ -->
+    <div class="work-card reveal">
+      <div class="work-photo">
+        <span class="work-overlay">📸 Project</span>
+        <img src="FOTO_UNDIAN.jpg" alt="Web Undian Voucher"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="photo-placeholder" style="display:none;">
+          <span class="big">📸</span>
+          <strong>FOTO_UNDIAN.jpg</strong>
+          <small>Web undian voucher interaktif</small>
+        </div>
+      </div>
+      <div class="work-body">
+        <div class="work-num">05.</div>
+        <div class="work-emoji">🎟️</div>
+        <div class="work-title">Web Undian Voucher Interaktif</div>
+        <div class="work-desc">Antarmuka website undian voucher yang responsif dengan fokus pada pengalaman pengguna yang mulus.</div>
+        <div class="work-tags">
+          <span class="work-tag pink">Web Design</span>
+          <span class="work-tag">UI/UX</span>
+          <span class="work-tag lime">Mobile-first</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="sec-head reveal">
+    <div class="sec-num">07</div>
+    <h2 class="sec-title">Education</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="edu-grid">
+    <div class="edu-card univ reveal">
+      <div class="edu-badge">S1</div>
+      <div class="edu-icon">🏛️</div>
+      <div class="edu-degree">Sarjana Komputer</div>
+      <div class="edu-school">Universitas Islam Syekh-Yusuf Tangerang</div>
+      <span class="edu-gpa">IPK 3.84 / 4.00</span>
+      <div class="edu-period">Sep 2022 – Agu 2026</div>
+      <div class="edu-desc"><strong>Spesialisasi:</strong> Artificial Intelligence & Machine Learning. <strong>Proyek:</strong> Analisis Sentimen Naïve Bayes, K-Means Clustering, EDA.</div>
+    </div>
+
+    <div class="edu-card smk reveal">
+      <div class="edu-badge">SMK</div>
+      <div class="edu-icon">🔧</div>
+      <div class="edu-degree">Teknik Komputer & Jaringan</div>
+      <div class="edu-school">SMKN 2 Kabupaten Tangerang</div>
+      <span class="edu-gpa">Nilai 84.9</span>
+      <div class="edu-period">Jul 2019 – Jul 2022</div>
+      <div class="edu-desc"><strong>Kegiatan:</strong> IT Club Nedukabta. <strong>Keahlian:</strong> Instalasi LAN/WLAN, Konfigurasi DHCP & Firewall, UTP Cabling, Testing Jaringan.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS (dengan percikan profesional) -->
+<div id="certifications">
+<div class="inner">
+  <div class="sec-head reveal">
+    <div class="sec-num">08</div>
+    <h2 class="sec-title">Certifications <span class="hl">✨</span></h2>
+    <div class="sec-line"></div>
+  </div>
+  <p style="color:var(--slate-600); margin-bottom:1.5rem; font-size:.95rem;" class="reveal">👆 Klik pada setiap sertifikat untuk melihat detail dan gambar.</p>
+  <div class="certs-grid">
+
+    <div class="cert-item reveal" onclick="openModal('eltsa')">
+      <div class="cert-icon purple">🌍</div>
+      <div class="cert-info">
+        <div class="cert-name">ELTSA – TOEFL Prediction</div>
+        <div class="cert-issuer">Star Academy</div>
+        <div class="cert-date">Apr 2026 · Berlaku Apr 2028</div>
+        <div class="cert-id">Skor: 437</div>
+      </div>
+    </div>
+
+    <div class="cert-item reveal" onclick="openModal('sql')">
+      <div class="cert-icon blue">🗄️</div>
+      <div class="cert-info">
+        <div class="cert-name">Belajar Dasar SQL</div>
+        <div class="cert-issuer">Dicoding Indonesia</div>
+        <div class="cert-date">Okt 2023 · Berlaku Okt 2026</div>
+        <div class="cert-id">MRZML694LXYQ</div>
+      </div>
+    </div>
+
+    <div class="cert-item reveal" onclick="openModal('aws')">
+      <div class="cert-icon amber">☁️</div>
+      <div class="cert-info">
+        <div class="cert-name">Cloud Practitioner Essentials (AWS)</div>
+        <div class="cert-issuer">Dicoding Indonesia</div>
+        <div class="cert-date">Mei 2023 · Berlaku Mei 2028</div>
+        <div class="cert-id">4EXGNKM992RL</div>
+      </div>
+    </div>
+
+    <div class="cert-item reveal" onclick="openModal('excel')">
+      <div class="cert-icon teal">📊</div>
+      <div class="cert-info">
+        <div class="cert-name">Microsoft Excel Bootcamp (Beginner)</div>
+        <div class="cert-issuer">KarirNex · PT Ebiz Prima Nusa</div>
+        <div class="cert-date">Des 2023</div>
+        <div class="cert-id">3211/B-2/KBT.EXCEL.1/KRX/001/2023</div>
+      </div>
+    </div>
+
+    <div class="cert-item reveal" onclick="openModal('web')">
+      <div class="cert-icon blue">🌐</div>
+      <div class="cert-info">
+        <div class="cert-name">Belajar Dasar Pemrograman Web</div>
+        <div class="cert-issuer">Dicoding Indonesia</div>
+        <div class="cert-date">Jul 2023 · Berlaku Jul 2026</div>
+        <div class="cert-id">3RX76JLWKZVM</div>
+      </div>
+    </div>
+
+    <div class="cert-item reveal" onclick="openModal('project')">
+      <div class="cert-icon amber">📋</div>
+      <div class="cert-info">
+        <div class="cert-name">Belajar Dasar Manajemen Proyek</div>
+        <div class="cert-issuer">Dicoding Indonesia</div>
+        <div class="cert-date">Jul 2023 · Berlaku Jul 2026</div>
+        <div class="cert-id">ERZRGNI02PYV</div>
+      </div>
+    </div>
+
+    <div class="cert-item reveal" onclick="openModal('js')">
+      <div class="cert-icon rose">📝</div>
+      <div class="cert-info">
+        <div class="cert-name">Belajar Dasar Pemrograman JavaScript</div>
+        <div class="cert-issuer">Dicoding Indonesia</div>
+        <div class="cert-date">Okt 2023 · Berlaku Okt 2026</div>
+        <div class="cert-id">EYX4Y8G86ZDL</div>
+      </div>
+    </div>
+
+    <div class="cert-item reveal" onclick="openModal('software')">
+      <div class="cert-icon teal">💻</div>
+      <div class="cert-info">
+        <div class="cert-name">Memulai Dasar Pemrograman untuk Pengembang Software</div>
+        <div class="cert-issuer">Dicoding Indonesia</div>
+        <div class="cert-date">Sep 2023 · Berlaku Sep 2026</div>
+        <div class="cert-id">07Z680V7WXQR</div>
+      </div>
+    </div>
+
+    <div class="cert-item reveal" onclick="openModal('tkj')">
+      <div class="cert-icon purple">🖥️</div>
+      <div class="cert-info">
+        <div class="cert-name">Ujian Praktik Kompetensi TKJ</div>
+        <div class="cert-issuer">SMKN 2 Tangerang & PT Rajeg Media Telekomunikasi</div>
+        <div class="cert-date">Apr 2022</div>
+        <div class="cert-id">420/110/SMKN2/IV/2022</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<!-- CONTACT -->
+<div id="contact">
+  <span class="deco" style="top:15%; left:8%; font-size:2rem;">✨</span>
+  <span class="deco spin" style="bottom:20%; right:8%; font-size:1.8rem;">⚡</span>
+<div class="inner">
+  <span class="section-tag">📬 Let's Collaborate</span>
+  <h2>Thank You!<br><span class="outline">Let's Collaborate</span></h2>
+  <p>Terbuka untuk peluang sebagai Machine Learning Engineer, Data Analyst, atau peran IT lainnya. Jangan ragu untuk menghubungi saya.</p>
+  <div class="contact-links">
+    <a class="contact-link" href="mailto:sandikajayasri45@gmail.com">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      Email
+    </a>
+    <a class="contact-link" href="https://www.linkedin.com/in/sandika-jayasri-74358534b/" target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      LinkedIn
+    </a>
+    <a class="contact-link" href="https://github.com/sandikajayasri" target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.15 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.62.24 2.85.12 3.15.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+      GitHub
+    </a>
+    <a class="contact-link" href="tel:+6285871464353">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.5a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 3h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 10.6a16 16 0 0 0 5.5 5.5l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Telepon
+    </a>
+  </div>
+</div>
+</div>
+
+<footer>
+  © 2026 Sandika Jayasri · Dibuat dengan <span class="heart">❤</span> & CSS murni
+</footer>
+
+<!-- MODAL SERTIFIKAT -->
+<div class="modal-overlay" id="certModal" onclick="if(event.target===this) closeModal()">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- MODAL FULLSCREEN IMAGE -->
+<div class="img-modal" id="imgModal" onclick="if(event.target===this) closeImgModal()">
+  <button class="img-modal-close" onclick="closeImgModal()">✕</button>
+  <img id="imgModalSrc" src="" alt="Fullscreen">
+</div>
+
+<script>
+// ===================== DATA SERTIFIKAT =====================
+const certData = {
+  eltsa: {
+    title: 'ELTSA – TOEFL Prediction',
+    issuer: 'LKP Star Academy',
+    date: 'Terbit: 09 April 2026 · Berlaku: 09 April 2028',
+    id: '0215/E3/ELTSA-LKPSA-IV/2016',
+    details: [
+      { label: 'Listening Comprehension', value: '45' },
+      { label: 'Structure & Written Expression', value: '38' },
+      { label: 'Reading Comprehension', value: '48' },
+      { label: 'Total Skor', value: '437' }
+    ],
+    image: '',
+    verifyLink: '#'
+  },
+  sql: {
+    title: 'Belajar Dasar Structured Query Language (SQL)',
+    issuer: 'Dicoding Indonesia',
+    date: 'Terbit: 09 Oktober 2023 · Berlaku: 09 Oktober 2026',
+    id: 'MRZML694LXYQ',
+    details: [{ label: 'Skills', value: 'SQL, Database Management System (DBMS)' }],
+    image: '',
+    verifyLink: 'https://dicoding.com/certificate/MRZML694LXYQ'
+  },
+  aws: {
+    title: 'Cloud Practitioner Essentials (Belajar Dasar AWS Cloud)',
+    issuer: 'Dicoding Indonesia',
+    date: 'Terbit: 24 Mei 2023 · Berlaku: 24 Mei 2028',
+    id: '4EXGNKM992RL',
+    details: [{ label: 'Skills', value: 'Cloud Computing (AWS Basic)' }],
+    image: '',
+    verifyLink: 'https://dicoding.com/certificate/4EXGNKM992RL'
+  },
+  excel: {
+    title: 'KarirNex Microsoft Excel Bootcamp (Beginner)',
+    issuer: 'PT. Ebiz Prima Nusa',
+    date: 'Terbit: 8 Desember 2023',
+    id: '3211/B-2/KBT.EXCEL.1/KRX/001/2023',
+    details: [{ label: 'Durasi', value: '27 Nov - 8 Des 2023 (48 JP)' }],
+    image: '',
+    verifyLink: '#'
+  },
+  web: {
+    title: 'Belajar Dasar Pemrograman Web',
+    issuer: 'Dicoding Indonesia',
+    date: 'Terbit: 20 Juli 2023 · Berlaku: 20 Juli 2026',
+    id: '3RX76JLWKZVM',
+    details: [{ label: 'Skills', value: 'HTML, CSS, JavaScript Dasar' }],
+    image: '',
+    verifyLink: 'https://dicoding.com/certificate/3RX76JLWKZVM'
+  },
+  project: {
+    title: 'Belajar Dasar Manajemen Proyek',
+    issuer: 'Dicoding Indonesia',
+    date: 'Terbit: 26 Juli 2023 · Berlaku: 25 Juli 2026',
+    id: 'ERZRGNI02PYV',
+    details: [{ label: 'Skills', value: 'Hybrid Teamwork, Collaborative Problem Solving' }],
+    image: '',
+    verifyLink: 'https://dicoding.com/certificate/ERZRGNI02PYV'
+  },
+  js: {
+    title: 'Belajar Dasar Pemrograman JavaScript',
+    issuer: 'Dicoding Indonesia',
+    date: 'Terbit: 19 Oktober 2023 · Berlaku: 19 Oktober 2026',
+    id: 'EYX4Y8G86ZDL',
+    details: [{ label: 'Skills', value: 'JavaScript Dasar' }],
+    image: '',
+    verifyLink: 'https://dicoding.com/certificates/EYX4Y8G86ZDL'
+  },
+  software: {
+    title: 'Memulai Dasar Pemrograman untuk Menjadi Pengembang Software',
+    issuer: 'Dicoding Indonesia',
+    date: 'Terbit: 27 September 2023 · Berlaku: 27 September 2026',
+    id: '07Z680V7WXQR',
+    details: [{ label: 'Skills', value: 'Dasar Pemrograman' }],
+    image: '',
+    verifyLink: 'https://dicoding.com/certificate/07Z680V7WXQR'
+  },
+  tkj: {
+    title: 'Ujian Praktik Kompetensi Keahlian Teknik Komputer dan Jaringan',
+    issuer: 'SMKN 2 Tangerang & PT Rajeg Media Telekomunikasi',
+    date: 'Terbit: 4 April 2022',
+    id: '420/110/SMKN2/IV/2022',
+    details: [
+      { label: 'Kompetensi', value: 'Teknik Komputer dan Jaringan' },
+      { label: 'Kemampuan', value: 'Instalasi LAN/WLAN, DHCP, Firewall, UTP Cabling' }
+    ],
+    image: '',
+    verifyLink: '#'
+  }
+};
+
+// ===================== MODAL SERTIFIKAT =====================
+function openModal(id) {
+  const data = certData[id];
+  if (!data) return;
+  const modal = document.getElementById('certModal');
+  const body = document.getElementById('modalBody');
+
+  let detailsHtml = data.details.map(d => `
+    <div>
+      <div class="label">${d.label}</div>
+      <div class="value">${d.value}</div>
+    </div>
+  `).join('');
+
+  const imageHtml = data.image
+    ? `<img src="${data.image}" alt="${data.title}" onerror="this.parentElement.innerHTML='<div class=\\'modal-placeholder\\'><span class=\\'big\\'>🖼️</span><strong>Gambar belum ditambahkan</strong><br><small>Upload gambar sertifikat ke hosting, lalu tempel link-nya di bagian <code>image</code> pada kode.</small></div>'">`
+    : `<div class="modal-placeholder">
+         <span class="big">🖼️</span>
+         <strong>Gambar sertifikat belum ditambahkan</strong><br>
+         <small>Upload gambar ke hosting (ImgBB, dll), lalu tempel link-nya di bagian <code>image</code> pada kode JavaScript.</small>
+       </div>`;
+
+  body.innerHTML = `
+    <h2 class="modal-title">${data.title}</h2>
+    <div class="modal-sub">${data.issuer} · ${data.date}</div>
+    <div class="modal-image">${imageHtml}</div>
+    <div class="modal-details">
+      <div>
+        <div class="label">ID Sertifikat</div>
+        <div class="value"><code>${data.id}</code></div>
+      </div>
+      ${detailsHtml}
+    </div>
+    ${data.verifyLink && data.verifyLink !== '#' ? `<a href="${data.verifyLink}" target="_blank" class="modal-btn">🔗 Verifikasi Sertifikat</a>` : ''}
+  `;
+
+  modal.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('certModal').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+// ===================== FULLSCREEN IMAGE MODAL =====================
+function openImgModal(src) {
+  if (!src) return;
+  const modal = document.getElementById('imgModal');
+  document.getElementById('imgModalSrc').src = src;
+  modal.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeImgModal() {
+  document.getElementById('imgModal').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+// Buka fullscreen ketika foto journey / experience / work diklik
+document.querySelectorAll('.journey-photo img, .exp-photo img, .work-photo img').forEach(img => {
+  img.style.cursor = 'zoom-in';
+  img.addEventListener('click', (e) => {
+    e.stopPropagation();
+    openImgModal(img.src);
+  });
+});
+
+// Escape close
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeModal(); closeImgModal(); }
+});
+
+// ===================== CUSTOM CURSOR =====================
+const dot = document.querySelector('.cursor-dot');
+const ring = document.querySelector('.cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  dot.style.left = mx + 'px';
+  dot.style.top = my + 'px';
+});
+
+function animateRing() {
+  rx += (mx - rx) * 0.15;
+  ry += (my - ry) * 0.15;
+  ring.style.left = rx + 'px';
+  ring.style.top = ry + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+document.querySelectorAll('a, button, .cert-item, .help-card, .work-card, .tag, .tool-chip, .exp-card, .edu-card, .journey-item').forEach(el => {
+  el.addEventListener('mouseenter', () => ring.classList.add('hover'));
+  el.addEventListener('mouseleave', () => ring.classList.remove('hover'));
+});
+
+// ===================== SCROLL REVEAL =====================
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ===================== NAV CLOSE =====================
+function closeNav() {
+  document.querySelector('.nav-links')?.classList.remove('open');
+}
+
+// ===================== PARALLAX DECO =====================
+document.addEventListener('mousemove', e => {
+  const x = (e.clientX / window.innerWidth - 0.5) * 20;
+  const y = (e.clientY / window.innerHeight - 0.5) * 20;
+  document.querySelectorAll('.deco').forEach((el, i) => {
+    const speed = (i % 3) + 1;
+    el.style.transform = `translate(${x * speed * 0.5}px, ${y * speed * 0.5}px)`;
+  });
+});
+</script>
+
+
+<script>
+/* ===== LUXURY INTERACTION ENGINE ===== */
+(function(){
+  const root=document.documentElement;
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Floating particles
+  const particleLayer=document.getElementById('luxury-particles');
+  if(particleLayer && !reduce){
+    for(let i=0;i<34;i++){
+      const p=document.createElement('span');
+      p.className='lux-particle';
+      p.style.left=(Math.random()*100)+'%';
+      p.style.setProperty('--drift',((Math.random()-.5)*180)+'px');
+      p.style.animationDuration=(10+Math.random()*18)+'s';
+      p.style.animationDelay=(-Math.random()*22)+'s';
+      p.style.opacity=(.25+Math.random()*.65);
+      p.style.transform='scale('+(0.4+Math.random()*1.4)+')';
+      particleLayer.appendChild(p);
+    }
+  }
+
+  // Soft ambient orbs
+  document.querySelectorAll('#hero,#skills,#education,#certifications').forEach((section,i)=>{
+    if(reduce) return;
+    const orb=document.createElement('span');
+    orb.className='lux-orb';
+    const size=130+i*18;
+    orb.style.width=size+'px'; orb.style.height=size+'px';
+    orb.style.left=(8+i*19)+'%'; orb.style.top=(18+(i%3)*27)+'%';
+    orb.style.opacity='.35';
+    orb.style.animationDelay=(-i*1.4)+'s';
+    section.appendChild(orb);
+  });
+
+  // Scroll progress + back-to-top
+  const progress=document.getElementById('scroll-progress');
+  const topBtn=document.getElementById('back-top');
+  function scrollFX(){
+    const max=document.documentElement.scrollHeight-innerHeight;
+    const pct=max>0 ? scrollY/max : 0;
+    if(progress) progress.style.transform='scaleX('+pct+')';
+    if(topBtn) topBtn.classList.toggle('show',scrollY>700);
+  }
+  addEventListener('scroll',scrollFX,{passive:true}); scrollFX();
+  topBtn?.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+
+  // Cursor spotlight
+  addEventListener('pointermove',e=>{
+    root.style.setProperty('--mx',e.clientX+'px');
+    root.style.setProperty('--my',e.clientY+'px');
+  },{passive:true});
+
+  // 3D tilt cards
+  if(!reduce){
+    const cards=document.querySelectorAll('.help-card,.tool-box,.exp-card,.edu-card,.cert-item,.work-card');
+    cards.forEach(card=>{
+      card.setAttribute('data-tilt','');
+      card.addEventListener('pointermove',e=>{
+        const r=card.getBoundingClientRect();
+        const x=(e.clientX-r.left)/r.width-.5;
+        const y=(e.clientY-r.top)/r.height-.5;
+        card.style.transform='perspective(900px) rotateX('+(-y*5)+'deg) rotateY('+(x*6)+'deg) translateY(-5px)';
+      });
+      card.addEventListener('pointerleave',()=>{
+        card.style.transform='';
+      });
+    });
+
+    const wrap=document.querySelector('.photo-wrap');
+    if(wrap){
+      wrap.addEventListener('pointermove',e=>{
+        const r=wrap.getBoundingClientRect();
+        const x=(e.clientX-r.left)/r.width-.5;
+        const y=(e.clientY-r.top)/r.height-.5;
+        wrap.style.transform='rotateX('+(-y*8)+'deg) rotateY('+(x*10)+'deg) translateZ(12px)';
+      });
+      wrap.addEventListener('pointerleave',()=>wrap.style.transform='');
+    }
+  }
+
+  // Magnetic buttons
+  if(!reduce){
+    document.querySelectorAll('.btn-primary,.btn-ghost,.contact-link,.modal-btn').forEach(btn=>{
+      btn.addEventListener('pointermove',e=>{
+        const r=btn.getBoundingClientRect();
+        const x=e.clientX-(r.left+r.width/2), y=e.clientY-(r.top+r.height/2);
+        btn.style.transform='translate('+(x*.08)+'px,'+(y*.08)+'px)';
+      });
+      btn.addEventListener('pointerleave',()=>btn.style.transform='');
+    });
+  }
+
+  // Reveal observer
+  const revealObserver=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{ if(entry.isIntersecting) entry.target.classList.add('visible'); });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+
+  // Add subtle glass class to modal surfaces
+  document.querySelectorAll('.modal-content').forEach(el=>el.classList.add('lux-glass'));
+})();
+</script>
+
+</body>
+</html>
